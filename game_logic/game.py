@@ -1,4 +1,4 @@
-from utils.deck import create_deck, shuffle, compare_cards
+from utils.deck import  create_deck, shuffle, compare_cards
 
 def create_player(name :str = "AI") -> dict:
     player = {}
@@ -11,12 +11,12 @@ def create_player(name :str = "AI") -> dict:
 def init_game()->dict:
     p1 = create_player()
     p2 = create_player("Pini")
-    deck = create_deck()
-    shuffle(deck)
+    deck = shuffle(create_deck())
     p1["hend"] = deck[:26]
-    p2["hend"] = deck[25:53]
+    p2["hend"] = deck[26:]
     game_dict = {"deck": deck, "player_1": p1, "player_2": p2}
     return game_dict
+
 
 
 def play_round(p1:dict,p2:dict):
@@ -26,6 +26,8 @@ def play_round(p1:dict,p2:dict):
         p1["won_pile"].append(p1_hend)
         p1["won_pile"].append(p2_hend)
     elif compare_cards(p1_hend, p2_hend)=="p2":
-        p1["won_pile"].append(p1_hend)
-        p1["won_pile"].append(p2_hend)
+        p2["won_pile"].append(p1_hend)
+        p2["won_pile"].append(p2_hend)
+    
+
         

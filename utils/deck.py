@@ -1,58 +1,47 @@
-import random as r
+import random 
 
-def create_card(rank:str,suite:str) -> dict:#חייב לחזור לזה
-    card_dict ={}
-    d_rank = {"2":2, "3": 3, "4":4, "5":5, "6":6, "7":7, "8":8,"9":9,"10":10,"J":11,"Q":11,"K":12,"A":13}
-    if suite == "H":
-        card_dict["suite"] = suite
-        card_dict['rank'] = rank
-        card_dict['value'] = d_rank[rank]
-    elif suite == "C":
-        card_dict["suite"] = suite
-        card_dict['rank'] = rank
-        card_dict['value'] = d_rank[rank]
-    elif suite == "D":
-        card_dict["suite"] = suite
-        card_dict['rank'] = rank
-        card_dict['value'] = d_rank[rank]
-    elif suite == "S":
-        card_dict["suite"] = suite
-        card_dict['rank'] = rank
-        card_dict['value'] = d_rank[rank]
+CARDS_RANK = {"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"10":10,"J":11,"Q":12,"K":13,"A":14}
+CARDS_SUITE = ["H", "D", "S", "C"]
+
+
+def create_card(rank:str, suite:str)->dict:
+    global CARDS_RANK
+    card_dict = {}
+    card_dict["rank"] = rank
+    card_dict["suite"] = suite
+    card_dict["value"] = CARDS_RANK[rank]
     return card_dict
 
 
+def create_deck()-> list[dict]:
+    global CARDS_RANK
+    global CARDS_SUITE
+    deck_list = []
+    for r in CARDS_RANK:
+        for s in CARDS_SUITE:
+            deck_list.append(create_card(r,s))
+    return deck_list
 
-def compare_cards(p1_card:dict, p2_card:dict) -> str:
+
+def shuffle(deck: list[dict]) -> list[dict]:
+    for i in range(999):
+        index1 = random.randint(0,51)
+        index2 = random.randint(0,51)
+        if index1 == index2:
+            continue
+        else:
+            deck[index1], deck[index2] = deck[index2], deck[index1]
+        
+    return deck
+
+
+def compare_cards(p1_card: dict, p2_card: dict) -> str:
     if p1_card["value"] == p2_card["value"]:
-        return "war"
+        return 'WAR'
     elif p1_card["value"] > p2_card["value"]:
-        return "p1"
-    elif p2_card['value'] > p2_card["value"]:
+        return 'p1'
+    elif p2_card["value"] > p1_card["value"]:
         return "p2"
     
 
-
-def create_deck() -> list[dict]:# חייב לחזור לזה אחרי יצירת קלף
-    deck = []
-    names_of_rank = ["1","2","3","4","5","6","7","8","9","10","J","Q","K","A"]
-    for i in names_of_rank:
-        deck.append(create_card(i, "H"))
-    for i in range(1,14):
-        deck.append(create_card(i, "S"))
-    for i in range(1,14):
-        deck.append(create_card(i, "C"))
-    for i in range(1,14):
-        deck.append(create_card(i, "D"))
-    return deck
-
-print(create_deck())
-
-def shuffle(deck:list[dict]) -> list[dict]:
-    deck = []
-    for i in range(100):
-        deck[r.randint(0,52)] = deck[r.randint(0,52)]
-    return deck
     
-
-
